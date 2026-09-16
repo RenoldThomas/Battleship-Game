@@ -1,0 +1,13 @@
+schema: "classroom50/repo-config/v1"
+classroom: "cs1520-programming-languages-for-web-app"
+assignment: "project-1"
+secret: "7a2bfmpw"
+owner:
+  username: "RenoldThomas"
+  id: 78042006
+  accepted_at: "2026-09-16T16:50:01Z"
+source:
+  owner: "PittCS1520-WebApps"
+  owner_id: 321534460
+  repo: "project1-TEMPLATE"
+  branch: "main"
