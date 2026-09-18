@@ -1,0 +1,340 @@
+/* 
+    Renold Thomas (rpt36)
+    Battleship - CS1520 Project 1
+*/
+ 
+:root {
+  --hull: #0c1d2b;
+  --hull-light: #14304a;
+  --panel: #f2f5f7;
+  --panel-edge: #b9c8d3;
+  --sea: #bcdcee;
+  --sea-edge: #8bb6d2;
+  --sea-bright: #d3ebf8;
+  --foam: #ffffff;
+  --strike: #c0392b;
+  --brass: #e2a63c;
+  --ink: #0c1d2b;
+  --ink-soft: #4e6274;
+ 
+  --cell-size: 2.1rem;
+ 
+  color-scheme: light;
+}
+ 
+* {
+  box-sizing: border-box;
+}
+ 
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 20% 0%, var(--hull-light), transparent 55%),
+    var(--hull);
+  color: var(--panel);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+ 
+.app {
+  margin: 0 auto;
+  max-width: 62rem;
+  padding: 2rem 1.25rem 4rem;
+}
+ 
+/* --- Masthead --------------------------------------------------- */
+ 
+.masthead {
+  border-bottom: 1px solid rgba(226, 166, 60, 0.35);
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+}
+ 
+.masthead__title {
+  color: var(--brass);
+  font-size: clamp(2rem, 6vw, 2.9rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+ 
+.masthead__status {
+  color: var(--sea);
+  margin: 0.35rem 0 0;
+}
+ 
+/* --- Panels ----------------------------------------------------- */
+ 
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 3px;
+  color: var(--ink);
+  margin: 0 auto;
+  max-width: 34rem;
+  padding: 1.75rem;
+}
+ 
+.panel__title {
+  font-size: 1.3rem;
+  margin: 0 0 0.75rem;
+}
+ 
+.setup__brief {
+  color: var(--ink-soft);
+  margin: 0 0 1.5rem;
+  max-width: 46ch;
+}
+ 
+.curtain {
+  color: var(--ink-soft);
+  text-align: center;
+}
+ 
+.curtain p {
+  margin: 0;
+}
+ 
+/* --- Form ------------------------------------------------------- */
+ 
+.field {
+  margin-bottom: 1.25rem;
+}
+ 
+.field__label {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 0.3rem;
+}
+ 
+.field__input {
+  background: var(--foam);
+  border: 1px solid var(--panel-edge);
+  border-radius: 2px;
+  color: inherit;
+  font: inherit;
+  padding: 0.55rem 0.65rem;
+  width: 100%;
+}
+ 
+.field__input--code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+}
+ 
+.field__input:focus-visible {
+  border-color: var(--hull-light);
+  outline: 2px solid var(--hull-light);
+  outline-offset: 1px;
+}
+ 
+.field__hint {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  margin: 0.35rem 0 0;
+}
+ 
+.notice {
+  background: rgba(192, 57, 43, 0.08);
+  border-left: 3px solid var(--strike);
+  color: #8c2418;
+  margin: 0 0 1.25rem;
+  padding: 0.6rem 0.75rem;
+}
+ 
+.button {
+  background: var(--hull);
+  border: 1px solid var(--hull);
+  border-radius: 2px;
+  color: var(--panel);
+  cursor: pointer;
+  font: inherit;
+  padding: 0.55rem 1.4rem;
+}
+ 
+.button:hover {
+  background: var(--hull-light);
+}
+ 
+.button:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+ 
+/* --- Boards ----------------------------------------------------- */
+ 
+.boards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  justify-content: center;
+}
+ 
+.board__title {
+  color: var(--sea);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.6rem;
+}
+ 
+.grid {
+  background: var(--sea);
+  border: 1px solid var(--sea-edge);
+  display: inline-block;
+  padding: 0.25rem;
+}
+ 
+.grid__row {
+  display: flex;
+}
+ 
+.cell,
+.cell-shell {
+  height: var(--cell-size);
+  width: var(--cell-size);
+}
+ 
+.cell {
+  align-items: center;
+  display: flex;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+ 
+.cell--axis {
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+}
+ 
+.cell--water {
+  background: var(--sea-bright);
+  border: 1px solid var(--sea-edge);
+  color: var(--ink);
+}
+ 
+/* Target squares are buttons; reset the browser chrome. */
+button.cell {
+  -webkit-appearance: none;
+  appearance: none;
+  color: transparent;
+  cursor: default;
+  font: inherit;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+ 
+.cell--interactive {
+  cursor: crosshair;
+}
+ 
+.cell--interactive:hover {
+  background: var(--brass);
+  border-color: #9c6f1c;
+}
+ 
+.cell:focus-visible {
+  outline: 2px solid var(--hull);
+  outline-offset: -2px;
+  position: relative;
+  z-index: 1;
+}
+ 
+.cell--miss {
+  background: var(--foam);
+}
+ 
+.cell--hit {
+  background: var(--strike);
+  border-color: #8c2418;
+  color: var(--foam);
+}
+ 
+/* --- Overlay ---------------------------------------------------- */
+ 
+.overlay {
+  align-items: center;
+  background: rgba(6, 15, 23, 0.82);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 1.25rem;
+  position: fixed;
+  z-index: 50;
+}
+ 
+.overlay__panel {
+  background: var(--panel);
+  border-radius: 3px;
+  border-top: 4px solid var(--brass);
+  color: var(--ink);
+  max-width: 26rem;
+  padding: 1.75rem;
+  text-align: center;
+  width: 100%;
+}
+ 
+.overlay__title {
+  font-size: 1.35rem;
+  margin: 0 0 0.6rem;
+}
+ 
+.overlay__line {
+  color: var(--ink-soft);
+  margin: 0 0 0.75rem;
+}
+ 
+.overlay .button {
+  margin-top: 0.5rem;
+}
+ 
+/* --- Scoreboard ------------------------------------------------- */
+ 
+.scoreboard__note {
+  color: var(--ink-soft);
+  margin: 0 0 1.5rem;
+  max-width: 46ch;
+}
+ 
+.scores {
+  border-collapse: collapse;
+  margin-bottom: 1.75rem;
+  width: 100%;
+}
+ 
+.scores th,
+.scores td {
+  border-bottom: 1px solid var(--panel-edge);
+  padding: 0.55rem 0.5rem;
+  text-align: left;
+}
+ 
+.scores th {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+ 
+.scores__row--winner td {
+  font-weight: 700;
+}
+ 
+.scores__row--winner td:first-child {
+  box-shadow: inset 3px 0 0 var(--brass);
+  padding-left: 0.75rem;
+}
+ 
+/* --- Small screens ---------------------------------------------- */
+ 
+@media (max-width: 40rem) {
+  :root {
+    --cell-size: 1.75rem;
+  }
+ 
+  .boards {
+    gap: 1.75rem;
+  }
+}
+ 
