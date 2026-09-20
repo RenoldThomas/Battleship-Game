@@ -161,7 +161,7 @@ function Scoreboard({ players, winnerIndex, onRestart }) {
     <section className="panel scoreboard">
       <h2 className="panel__title" id="game-ver-heading">Game over</h2>
       <p className="scoreboard__note">One fleet has been sunk square by square. Final scores start at 24 and drop 2 points for every hit taken.</p>
-    
+
       <table className="scores">
         <tbody>
           <tr>
@@ -186,5 +186,115 @@ function Scoreboard({ players, winnerIndex, onRestart }) {
 }
 
 export default function App() {
+  const [phase, setPhase] = useState('setup')
+  const [players, setPlayers] = useState([])
+  const [current, setCurrent] = useState(0)
+  const [overlay, setOverlay] = useState(null)
+  const attacker = players[current]
+  const defender = players[1 - current]
+
+  function addPlayer(player) {
+    const next = [...players, player]
+    setPlayers(next)
+    if (next.length === 2) {
+      setCurrent(0)
+      setPhase('handoff')
+    }
+  }
+
+  function handleFire(square) {
+    if (defender.shots[square]) {
+      setOverlay({
+        kind: 'invalid',
+        label: 'Invalid selection',
+        lines: [`You already fired at ${square}. Choose a square you have not tried yet.`],
+        buttonLabel: 'Try again'
+      })
+      return
+    }
+
+
+    const shipKey = defender.fleet[square]
+    const isHit = Boolean(shipKey)
+    const shots = { ...defender.shots, [square]: isHit ? 'hit' : 'miss' }
+
+    setPlayers(players.map((player, index) => (index === current ? player : { ...player, shots })))
+
+    const sankShip = isHit && isSunk(defender.fleet, shots, shipKey)
+    const fleetDown = isFleetSunk(defender.fleet, shots)
+    const lines = [isHit ? `Hit at ${square}.` : `Miss at ${square}.`]
+
+    if (sankShip) {
+      lines.push(`${defender.name}'s ${SHIPS[shipKey].name} is sun.`)
+    }
+    if (fleetDown) {
+      lines.push(`${attacker.name} wins - every ship in ${defender.name}'s fleet is gone.`)
+    }
+
+    setOverlay({
+      kind: 'result',
+      label: fleetDown ? 'Game over' : isHit ? 'Hit' : 'Miss',
+      lines,
+      buttonLabel: fleetDown ? 'Show scores' : 'End turn',
+      fleetDown,
+    })
+  }
+
+  function dismissOverlay() {
+    if (overlay.kind === 'invalid') {
+      setOverlay(null)
+      return
+    }
+
+    setOverlay(null)
+    if (overlay.fleetDown) {
+      setPhase('over')
+    } else {
+      setCurrent(1 - current)
+      setPhase('handoff')
+    }
+  }
+
+  function restart() {
+    setPlayers([])
+    setCurrent(0)
+    setOverlay(null)
+    setPhase('setup')
+  }
+
+  const loserIndex = players.findIndex((player) => isFleetSunk(player.fleet, player.shots))
+
+  return (
+    <div className="app">
+      <header className="masthead">
+        <h1 className="masthead__title">Battleship</h1>
+        {phase === 'firing' ? (<p classname="masthead__status">{attacker.name} is firing on {defender.name}.</p>) : null}
+      </header>
+
+      <main className="stage">
+        {phase === 'setup' ? (<SetupForm key={players.length} playerNumber={players.length + 1} isFinalPlayer={players.length === 1} takenNames={players.map((player) => player.name)} onReady={addPlayer}/>) : null}
+        {phase === 'handoff' ? (<div className="panel curtain"><p>The baords stay hidden while the laptop changes hands.</p></div>) : null}
+        {phase === 'firing' ? (<div className="boards">
+            <FleetBoard owner ={attacker.name} fleet={attacker.fleet} shots={attacker.shots}/>
+            <FleetBoard owner ={attacker.name} shots={defender.shots} onFire={handleFire}/>
+          </div>) : null}
+        {phase === 'over' ? (<Scoreboard players={players} winnerIndex={1 - loserIndex} onRestart={restart}/>) : null}
+      </main>
+
+      {phase === 'handoff' ? (
+        <Overlay label={`Click OK to begin ${attacker.name}'s turn`} buttonLabel="OK" onDismiss={() => setPhase('firing')}>
+          <h2 className="overlay__title">{attacker.name}&apos;s turn</h2>
+          <p className="overlay__line">Hand the laptop over, then click OK.</p>
+        </Overlay>
+      ) : null}
+
+      {overlay ? (
+        <Overlay label={overlay.label} buttonLabel={overlay.buttonLabel} onDismiss={dismissOverlay}>
+          <h2 className="overlay__title">{overlay.label}</h2>
+          {overlay.lines.map((line) => (<p className="overlay__line" key={line}>{line}</p>))}
+        </Overlay>
+      ) : null}
+    </div>
+  )
 
 }
