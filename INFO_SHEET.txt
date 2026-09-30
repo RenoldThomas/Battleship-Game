@@ -12,7 +12,7 @@ Lecture section: MW 6-7:15pm
 
 Assignment #: Project 1
 
-Does your project run without error?:
+Does your project run without error?: Yes
 
 If not, what is/are the error(s) and which parts of your program run
 correctly?:
