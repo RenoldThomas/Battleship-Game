@@ -5,14 +5,6 @@ import {
   hitsTaken, isFleetSunk, isSunk, parsePlacements, scoreFor,
 } from './game.js'
 
-function App() {
-  return (
-    <>
-      <h1>Welcome to Battleship!</h1>
-    </>
-  )
-}
-
 // Full-screen overlay
 function Overlay({ label, buttonLabel, onDismiss, children }) {
   return (
