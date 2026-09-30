@@ -269,7 +269,7 @@ button.cell {
   background: var(--panel);
   border-radius: 3px;
   border-top: 4px solid var(--brass);
-  color: var(--ink);
+  color: var(--foam);
   max-width: 26rem;
   padding: 1.75rem;
   text-align: center;
