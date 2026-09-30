@@ -30,7 +30,7 @@ export function coordinate(column, row) {
  * @param {*} rowB 
  * @returns squares
  */
-function squareBetween(columnA, rowA, columnB, rowB) {
+function squaresBetween(columnA, rowA, columnB, rowB) {
     const xA = COLUMNS.indexOf(columnA)
     const xB = COLUMNS.indexOf(columnB)
     const squares = []

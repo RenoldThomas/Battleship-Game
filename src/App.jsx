@@ -90,7 +90,7 @@ function ColumnHeaders() {
 }
 
 // The current player's board: theier ships, plus whatever has been fired at them.
-function FleetBoard9({ owner, fleet, shots }) {
+function FleetBoard({ owner, fleet, shots }) {
   const headingId = 'fleet-heading'
 
   return (
@@ -123,7 +123,7 @@ function TargetBoard({ owner, shots, onFire }) {
 
   return (
     <section className="board">
-      <h2 className="board__title" id={headingId}>owner&apos;s enemy waters</h2>
+      <h2 className="board__title" id={headingId}>{owner}&apos;s enemy waters</h2>
       <div className="grid" role="grid" aria-labelledby={headingId}>
         <ColumnHeaders />
         {ROWS.map((row) => (
@@ -217,7 +217,7 @@ export default function App() {
     const lines = [isHit ? `Hit at ${square}.` : `Miss at ${square}.`]
 
     if (sankShip) {
-      lines.push(`${defender.name}'s ${SHIPS[shipKey].name} is sun.`)
+      lines.push(`${defender.name}'s ${SHIPS[shipKey].name} is sunk.`)
     }
     if (fleetDown) {
       lines.push(`${attacker.name} wins - every ship in ${defender.name}'s fleet is gone.`)
@@ -268,7 +268,7 @@ export default function App() {
         {phase === 'handoff' ? (<div className="panel curtain"><p>The baords stay hidden while the laptop changes hands.</p></div>) : null}
         {phase === 'firing' ? (<div className="boards">
             <FleetBoard owner ={attacker.name} fleet={attacker.fleet} shots={attacker.shots}/>
-            <FleetBoard owner ={attacker.name} shots={defender.shots} onFire={handleFire}/>
+            <TargetBoard owner ={attacker.name} shots={defender.shots} onFire={handleFire}/>
           </div>) : null}
         {phase === 'over' ? (<Scoreboard players={players} winnerIndex={1 - loserIndex} onRestart={restart}/>) : null}
       </main>
