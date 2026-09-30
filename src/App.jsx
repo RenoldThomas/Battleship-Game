@@ -9,7 +9,7 @@ import {
 function Overlay({ label, buttonLabel, onDismiss, children }) {
   return (
     <div className="overlay">
-      <div className="overlay_panel" role="dialog" aria-model="true" aria-label={label}>
+      <div className="overlay__panel" role="dialog" aria-modal="true" aria-label={label}>
         {children}
         <button type="button" className="button" onClick={onDismiss} autoFocus>
           {buttonLabel}
@@ -55,7 +55,7 @@ function SetupForm({ playerNumber, isFinalPlayer, takenNames, onReady }) {
       </p>
       <div className="field">
         <label className="field__label" htmlFor="setup-name">Player name</label>
-        <input className="field__inmput" id="setup-name" value={name} onChange={(event) => setName(event.target.value)} autoComplete='off' />
+        <input className="field__input" id="setup-name" value={name} onChange={(event) => setName(event.target.value)} autoComplete='off' />
       </div>
       <div className="field">
         <label className="field__label" htmlFor="setup-placements">Ship placements</label>
@@ -151,7 +151,7 @@ function TargetBoard({ owner, shots, onFire }) {
 function Scoreboard({ players, winnerIndex, onRestart }) {
   return (
     <section className="panel scoreboard">
-      <h2 className="panel__title" id="game-ver-heading">Game over</h2>
+      <h2 className="panel__title" id="game-over-heading">Game over</h2>
       <p className="scoreboard__note">One fleet has been sunk square by square. Final scores start at 24 and drop 2 points for every hit taken.</p>
 
       <table className="scores">
@@ -260,7 +260,7 @@ export default function App() {
     <div className="app">
       <header className="masthead">
         <h1 className="masthead__title">Battleship</h1>
-        {phase === 'firing' ? (<p classname="masthead__status">{attacker.name} is firing on {defender.name}.</p>) : null}
+        {phase === 'firing' ? (<p className="masthead__status">{attacker.name} is firing on {defender.name}.</p>) : null}
       </header>
 
       <main className="stage">
