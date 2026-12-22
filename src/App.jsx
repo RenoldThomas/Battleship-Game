@@ -265,7 +265,7 @@ export default function App() {
 
       <main className="stage">
         {phase === 'setup' ? (<SetupForm key={players.length} playerNumber={players.length + 1} isFinalPlayer={players.length === 1} takenNames={players.map((player) => player.name)} onReady={addPlayer}/>) : null}
-        {phase === 'handoff' ? (<div className="panel curtain"><p>The baords stay hidden while the laptop changes hands.</p></div>) : null}
+        {phase === 'handoff' ? (<div className="panel curtain"><p>The boards stay hidden while the laptop changes hands.</p></div>) : null}
         {phase === 'firing' ? (<div className="boards">
             <FleetBoard owner ={attacker.name} fleet={attacker.fleet} shots={attacker.shots}/>
             <TargetBoard owner ={attacker.name} shots={defender.shots} onFire={handleFire}/>
